@@ -527,15 +527,6 @@
             <div class="fg"><label for="whatsapp">Tu WhatsApp</label><input type="tel" id="whatsapp" required placeholder="11 4325-5543"></div>
           </div>
           <div class="fg">
-            <label for="tipo">Tipo de cliente</label>
-            <select id="tipo">
-              <option>Hogar / particular</option>
-              <option>Comercio / polirrubro</option>
-              <option>Empresa / consorcio</option>
-              <option>Revendedor</option>
-            </select>
-          </div>
-          <div class="fg">
             <label for="mensaje">¿Qué necesitás?</label>
             <textarea id="mensaje" placeholder="Ej: Combo Lavado Simple + 2 Lavandina 5L"></textarea>
           </div>
@@ -599,7 +590,7 @@
     document.getElementById("form").addEventListener("submit", e => {
       e.preventDefault();
       const v = id => document.getElementById(id).value.trim();
-      const text = `Hola, soy ${v("nombre")} (${v("tipo")}).\nMi WhatsApp: ${v("whatsapp")}\nPedido: ${v("mensaje") || "Quiero recibir información."}`;
+      const text = `Hola, soy ${v("nombre")}.\nMi WhatsApp: ${v("whatsapp")}\nPedido: ${v("mensaje") || "Quiero recibir información."}`;
       window.open(waLink(text), "_blank", "noopener");
     });
 
