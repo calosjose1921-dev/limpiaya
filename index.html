@@ -94,7 +94,44 @@
   
     #productos .card-art:has(img){padding:8px;background:#fff}
     #productos .card-art:has(img) img{width:100%;height:100%;object-fit:contain}
-  </style>
+  
+[hidden]{display:none!important}
+html.ly-cart-enabled{scroll-padding-top:160px}
+.ly-promo{background:#ecf7f1;border-top:1px solid #d4e8db;color:var(--brand-deep)}
+.ly-promo-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,360px);gap:8px 22px;align-items:center;padding-block:10px}
+.ly-promo-copy{display:flex;align-items:baseline;gap:4px 13px;flex-wrap:wrap;font-size:.79rem}
+.ly-promo-copy strong{font-size:.93rem;font-weight:800}
+#ly-top-status{font-weight:600}
+.ly-meter-wrap{display:flex;align-items:center;gap:13px;min-width:0}
+.ly-meter{display:block;width:100%;height:10px;border:none;border-radius:20px;overflow:hidden;background:#d0e3d8;accent-color:#087f70}
+.ly-meter::-webkit-progress-bar{background:#d0e3d8;border-radius:20px}
+.ly-meter::-webkit-progress-value{background:#087f70;border-radius:20px;transition:width .25s}
+.ly-meter::-moz-progress-bar{background:#087f70;border-radius:20px}
+.ly-cart-link{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 0}
+#ly-count{background:var(--brand-deep);color:white;border-radius:20px;min-width:24px;text-align:center;padding:1px 5px}
+.ly-cart{max-width:820px;margin:auto;border:1px solid var(--line);border-radius:24px;background:#fff;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow-sm)}
+.ly-shipping{background:#edf7f1;padding:18px;border-radius:14px;margin-bottom:20px}
+.ly-shipping strong{color:var(--brand-deep);font-size:1.1rem}
+#ly-cart-status{margin:7px 0 12px;font-weight:650;color:var(--brand-dark)}
+.ly-fine{color:var(--ink-soft);font-size:.83rem;margin:10px 0}
+.ly-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}
+.ly-row small{display:block;color:var(--ink-soft);font-size:.8rem}
+.ly-qty{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.ly-qty button{font:inherit;font-size:1.15rem;font-weight:700;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--mint);color:var(--brand-deep);cursor:pointer}
+.ly-qty button:disabled{opacity:.45;cursor:not-allowed}
+.ly-line-price,.ly-total strong:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--brand-dark)}
+.ly-total{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-top:20px;font-size:1.16rem}
+.ly-cart-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.ly-cart-actions .btn{flex:1 1 190px}
+.ly-secondary{border-color:var(--line);color:var(--brand-dark);background:white}
+.ly-cart-empty{padding:18px 0;color:var(--ink-soft)}
+.ly-in-cart{display:block;font-size:.76rem;color:var(--brand-dark);font-weight:650;margin-top:7px}
+.ly-card-qty{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ly-form-summary{background:var(--mint);border-radius:12px;padding:12px;margin-bottom:14px;white-space:pre-line;font-size:.85rem}
+@media(max-width:760px){html.ly-cart-enabled{scroll-padding-top:170px}.ly-promo-inner{grid-template-columns:1fr;gap:2px;padding-block:7px}.ly-promo-copy{gap:0 8px;font-size:.73rem}.ly-promo-copy strong{font-size:.83rem}#ly-top-status{flex-basis:100%}.ly-meter-wrap{gap:10px}.ly-row{grid-template-columns:minmax(0,1fr) auto}.ly-line-price{grid-column:1/-1;text-align:right}.ly-total{font-size:1.02rem}.card-foot .ly-card-qty .btn{padding-inline:9px;font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.ly-meter::-webkit-progress-value{transition:none}}
+
+</style>
   <noscript><style>@media(max-width:760px){.nav{height:auto;flex-wrap:wrap;padding-block:12px}.nav nav{order:3;flex-basis:100%}.nav-links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;box-shadow:none;padding:0;gap:8px}.nav-links a{font-size:.8rem;padding:4px;border:0}.burger{display:none}}</style></noscript>
 </head>
 <body>
@@ -123,13 +160,17 @@
         </ul>
       </nav>
       <div class="nav-right">
-        <a href="#contacto" class="btn btn-primary btn-sm">Hacer pedido</a>
+        <a href="#contacto" id="ly-header-order" class="btn btn-primary btn-sm">Hacer pedido</a>
         <button class="burger" id="burger" aria-label="Abrir menú" aria-controls="menu" aria-expanded="false">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
-  </header>
+  <div class="ly-promo" hidden id="ly-promo"><div class="container ly-promo-inner">
+<div class="ly-promo-copy"><strong>Envío gratis desde $50.000</strong><span>En zonas seleccionadas de CABA</span><span id="ly-top-status" aria-live="polite">Agregá productos a tu pedido.</span></div>
+<div class="ly-meter-wrap"><progress class="ly-meter" id="ly-top-meter" max="50000" value="0" aria-label="Progreso para envío gratis"></progress><a class="ly-cart-link" href="#pedido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h2l2.5 12h11L22 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span id="ly-count">0</span><span>Ver pedido</span></a></div>
+</div></div>
+</header>
 
   <main>
     <!-- HERO -->
@@ -242,7 +283,7 @@
           <p>1 Jabón Líquido para Ropa 5L + 1 Suavizante 5L</p>
           <div class="card-foot">
             <div class="price">$23.900<small>por combo</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Lavado%20Simple%20%28%2423.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Lavado Simple ($23.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Lavado%20Simple%20%28%2423.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Lavado Simple ($23.900).">Pedir</a><span class="ly-in-cart" data-ly-count="combos-1" hidden></span></div>
           </div>
         </div>
       </article>
@@ -254,7 +295,7 @@
           <p>2 Jabón Líquido para Ropa 5L + 1 Suavizante 5L</p>
           <div class="card-foot">
             <div class="price">$35.900<small>por combo</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Lavado%20XL%20%28%2435.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Lavado XL ($35.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Lavado%20XL%20%28%2435.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Lavado XL ($35.900).">Pedir</a><span class="ly-in-cart" data-ly-count="combos-2" hidden></span></div>
           </div>
         </div>
       </article>
@@ -266,7 +307,7 @@
           <p>Lavandina Concentrada 5L + Limpiador de Piso 5L + Lavavajillas Limón 5L</p>
           <div class="card-foot">
             <div class="price">$31.900<small>por combo</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Limpieza%20B%C3%A1sica%20%28%2431.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Limpieza Básica ($31.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Limpieza%20B%C3%A1sica%20%28%2431.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Limpieza Básica ($31.900).">Pedir</a><span class="ly-in-cart" data-ly-count="combos-3" hidden></span></div>
           </div>
         </div>
       </article>
@@ -278,7 +319,7 @@
           <p>1 Lavandina Concentrada 5L + 2 Limpiador de Piso 5L</p>
           <div class="card-foot">
             <div class="price">$22.900<small>por combo</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Oficina%20%28%2422.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Oficina ($22.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Oficina%20%28%2422.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Oficina ($22.900).">Pedir</a><span class="ly-in-cart" data-ly-count="combos-4" hidden></span></div>
           </div>
         </div>
       </article>
@@ -320,7 +361,7 @@
           <p>5 Limpiadores de piso 5L o 5 Lavandina concentrada 5L</p>
           <div class="card-foot">
             <div class="price">$37.900<small>por combo</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Pack%20x5%20%28%2437.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Pack x5 ($37.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Pack%20x5%20%28%2437.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Pack x5 ($37.900).">Pedir</a><span class="ly-in-cart" data-ly-count="combos-5" hidden></span></div>
           </div>
         </div>
       </article>
@@ -332,7 +373,7 @@
           <p>Cera + Silicona + Shampoo + Cepillo + Esponja + Balde + Rejilla</p>
           <div class="card-foot">
             <div class="price">$44.900<small>por combo</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Auto%20%28%2444.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Auto ($44.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Auto%20%28%2444.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Auto ($44.900).">Pedir</a><span class="ly-in-cart" data-ly-count="combos-6" hidden></span></div>
           </div>
         </div>
       </article>
@@ -357,7 +398,7 @@
           <p>Varios colores y aromas. Alta rotación.</p>
           <div class="card-foot">
             <div class="price">$13.900<small>por unidad</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Jab%C3%B3n%20L%C3%ADquido%20para%20Ropa%205L%20%28%2413.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Jabón Líquido para Ropa 5L ($13.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Jab%C3%B3n%20L%C3%ADquido%20para%20Ropa%205L%20%28%2413.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Jabón Líquido para Ropa 5L ($13.900).">Pedir</a><span class="ly-in-cart" data-ly-count="products-1" hidden></span></div>
           </div>
         </div>
       </article>
@@ -379,7 +420,7 @@
           <p>Suavidad y aroma duradero.</p>
           <div class="card-foot">
             <div class="price">$13.900<small>por unidad</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Suavizante%20de%20Ropa%205L%20%28%2413.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Suavizante de Ropa 5L ($13.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Suavizante%20de%20Ropa%205L%20%28%2413.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Suavizante de Ropa 5L ($13.900).">Pedir</a><span class="ly-in-cart" data-ly-count="products-2" hidden></span></div>
           </div>
         </div>
       </article>
@@ -391,7 +432,7 @@
           <p>Excelente rendimiento. Muy pedida.</p>
           <div class="card-foot">
             <div class="price">$9.900<small>por unidad</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Lavandina%20Concentrada%2055%25%205L%20%28%249.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Lavandina Concentrada 55% 5L ($9.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Lavandina%20Concentrada%2055%25%205L%20%28%249.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Lavandina Concentrada 55% 5L ($9.900).">Pedir</a><span class="ly-in-cart" data-ly-count="products-3" hidden></span></div>
           </div>
         </div>
       </article>
@@ -403,7 +444,7 @@
           <p>Varios aromas: pino, citronella y más.</p>
           <div class="card-foot">
             <div class="price">$9.900<small>por unidad</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Limpiador%20de%20Piso%205L%20%28%249.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Limpiador de Piso 5L ($9.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Limpiador%20de%20Piso%205L%20%28%249.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Limpiador de Piso 5L ($9.900).">Pedir</a><span class="ly-in-cart" data-ly-count="products-4" hidden></span></div>
           </div>
         </div>
       </article>
@@ -415,7 +456,7 @@
           <p>Ideal cocinas y hornos. Alta concentración.</p>
           <div class="card-foot">
             <div class="price">$11.900<small>por unidad</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Desengrasante%20Forte%20Gel%205L%20%28%2411.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Desengrasante Forte Gel 5L ($11.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Desengrasante%20Forte%20Gel%205L%20%28%2411.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Desengrasante Forte Gel 5L ($11.900).">Pedir</a><span class="ly-in-cart" data-ly-count="products-5" hidden></span></div>
           </div>
         </div>
       </article>
@@ -427,7 +468,7 @@
           <p>Buen rendimiento para vajilla y ropa.</p>
           <div class="card-foot">
             <div class="price">$19.900<small>por unidad</small></div>
-            <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Detergente%20Lim%C3%B3n%205L%20%28%2419.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Detergente Limón 5L ($19.900).">Pedir</a>
+            <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Detergente%20Lim%C3%B3n%205L%20%28%2419.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Detergente Limón 5L ($19.900).">Pedir</a><span class="ly-in-cart" data-ly-count="products-6" hidden></span></div>
           </div>
         </div>
       </article>
@@ -438,7 +479,7 @@
               <p>Jabón líquido para la higiene de manos. Presentación de 5 litros.</p>
               <div class="card-foot">
                 <div class="price">$13.900<small>por unidad</small></div>
-                <a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Jab%C3%B3n%20L%C3%ADquido%20para%20Manos%205L%20%28%2413.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Jabón Líquido para Manos 5L ($13.900).">Pedir</a>
+                <div class="ly-card-qty"><a href="https://wa.me/5491144226125?text=Hola%2C%20quiero%20pedir%3A%20Jab%C3%B3n%20L%C3%ADquido%20para%20Manos%205L%20%28%2413.900%29." class="btn btn-soft btn-sm" data-wa="Hola, quiero pedir: Jabón Líquido para Manos 5L ($13.900).">Pedir</a><span class="ly-in-cart" data-ly-count="products-7" hidden></span></div>
               </div>
             </div>
           </article>
@@ -458,7 +499,12 @@
     </div>
 
     <!-- CONTACTO -->
-    <section id="contacto" class="bg-sand">
+    <section id="pedido" class="bg-sand" hidden><div class="container">
+<div class="sec-head"><div class="kicker">Tu pedido</div><h2>Carrito de compras</h2><p>Elegí tus productos y aprovechá el envío gratuito.</p></div>
+<div class="ly-cart" id="ly-cart"><div class="ly-shipping"><strong>Envío gratis desde $50.000</strong><p id="ly-cart-status">Agregá productos a tu pedido.</p><progress class="ly-meter" id="ly-cart-meter" max="50000" value="0" aria-label="Progreso para envío gratis"></progress><p class="ly-fine">En zonas seleccionadas de CABA. La cobertura, disponibilidad y horario se confirman por WhatsApp. Por debajo de $50.000, el costo de envío se coordina según la zona.</p></div>
+<div id="ly-items"></div><div class="ly-total"><strong>Subtotal de productos</strong><strong id="ly-total">$0</strong></div><p class="ly-fine" id="ly-shipping-detail">Envío a coordinar según zona.</p>
+<div class="ly-cart-actions"><a href="#productos" class="btn ly-secondary">Seguir comprando</a><a href="#contacto" id="ly-checkout" class="btn btn-primary" hidden>Continuar pedido por WhatsApp</a></div></div></div></section>
+<section id="contacto" class="bg-sand">
       <div class="container contact">
         <div class="reveal">
           <div class="kicker">Contacto</div>
@@ -478,7 +524,7 @@
           </div>
         </div>
 
-        <form id="form" class="reveal">
+        <form id="form" class="reveal"><div id="ly-form-summary" class="ly-form-summary" hidden></div>
           <div class="row">
             <div class="fg"><label for="nombre">Nombre</label><input type="text" id="nombre" required placeholder="Tu nombre"></div>
             <div class="fg"><label for="whatsapp">Tu WhatsApp</label><input type="tel" id="whatsapp" required placeholder="11 4325-5543"></div>
@@ -547,7 +593,9 @@
     document.getElementById("form").addEventListener("submit", e => {
       e.preventDefault();
       const v = id => document.getElementById(id).value.trim();
-      const text = `Hola, soy ${v("nombre")}.\nMi WhatsApp: ${v("whatsapp")}\nPedido: ${v("mensaje") || "Quiero recibir información."}`;
+      const cartText = typeof window.lyCartMessage === "function" ? window.lyCartMessage() : "";
+      const note = v("mensaje");
+      const text = ["Hola, soy " + v("nombre") + ".", "Mi WhatsApp: " + v("whatsapp"), "Pedido: " + (cartText || note || "Quiero recibir información."), ...(cartText && note ? ["Aclaraciones: " + note] : [])].join("\n");
       window.open(waLink(text), "_blank", "noopener");
     });
 
@@ -562,5 +610,58 @@
     // Mantener enlaces utilizables sin JavaScript y sincronizados con la configuración.
     document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); });
   </script>
+
+<script>
+(function(){
+"use strict";
+const limit=50000;
+const cards=Array.from(document.querySelectorAll('article[data-product-id]'));
+const catalog=new Map(cards.map(card=>[card.dataset.productId,{name:card.querySelector('h3').textContent.trim(),price:Number(card.querySelector('.price').firstChild.textContent.replace(/[^0-9]/g,''))}]));
+if(catalog.size!==13||Array.from(catalog.values()).some(p=>!Number.isSafeInteger(p.price)||p.price<=0))return;
+const money=n=>'$'+n.toLocaleString('es-AR');
+const el=id=>document.getElementById(id);
+let cart={};
+try{const stored=JSON.parse(localStorage.getItem('limpiaya-pedido-v1')||'{}');for(const id of catalog.keys()){const n=Number(stored&&stored[id]);if(Number.isInteger(n)&&n>0)cart[id]=Math.min(n,99);}}catch(e){}
+function totals(){let subtotal=0,count=0;for(const [id,n] of Object.entries(cart)){const p=catalog.get(id);if(p){subtotal+=p.price*n;count+=n;}}return{subtotal,count,remaining:Math.max(0,limit-subtotal)};}
+function shippingText(subtotal){return subtotal>=limit?'Alcanzaste el mínimo de envío gratis en zonas seleccionadas de CABA. Confirmamos cobertura por WhatsApp.':'Envío a coordinar según zona.';}
+function message(){const t=totals();if(!t.count)return '';const lines=Object.entries(cart).map(([id,n])=>{const p=catalog.get(id);return n+' x '+p.name+' — '+money(p.price*n);});return '\n'+lines.join('\n')+'\nSubtotal de productos: '+money(t.subtotal)+'\n'+shippingText(t.subtotal)+'\n¿Me confirman disponibilidad y entrega?';}
+window.lyCartMessage=message;
+function change(id,delta){if(!catalog.has(id))return;const n=Math.min(99,Math.max(0,(cart[id]||0)+delta));if(n)cart[id]=n;else delete cart[id];render();}
+const items=el('ly-items');
+function render(){
+const t=totals(),remaining=t.remaining;
+const text=t.count?(remaining?'Te faltan '+money(remaining)+' para el envío gratis.':'¡Alcanzaste el mínimo de envío gratis!'):'Agregá productos a tu pedido.';
+el('ly-top-status').textContent=text;el('ly-cart-status').textContent=text;
+for(const id of ['ly-top-meter','ly-cart-meter'])el(id).value=Math.min(limit,t.subtotal);
+el('ly-count').textContent=t.count;el('ly-total').textContent=money(t.subtotal);el('ly-shipping-detail').textContent=shippingText(t.subtotal);
+const active=document.activeElement;const focused=active&&active.dataset?active.dataset.lyQty:null;
+items.replaceChildren();
+if(!t.count){const p=document.createElement('p');p.className='ly-cart-empty';p.textContent='Tu carrito está vacío.';items.appendChild(p);}
+for(const [id,n] of Object.entries(cart)){
+const p=catalog.get(id);const row=document.createElement('div');row.className='ly-row';
+const info=document.createElement('div'),name=document.createElement('strong'),unit=document.createElement('small');
+name.textContent=p.name;unit.textContent=money(p.price)+' por unidad/combo';info.append(name,unit);
+const controls=document.createElement('div');controls.className='ly-qty';
+const minus=document.createElement('button'),q=document.createElement('span'),plus=document.createElement('button');
+minus.type=plus.type='button';minus.textContent='−';plus.textContent='+';q.textContent=n;
+minus.dataset.lyQty=id+'-';plus.dataset.lyQty=id+'+';
+minus.setAttribute('aria-label','Quitar una unidad de '+p.name);plus.setAttribute('aria-label','Agregar una unidad de '+p.name);
+plus.disabled=n>=99;minus.addEventListener('click',()=>change(id,-1));plus.addEventListener('click',()=>change(id,1));controls.append(minus,q,plus);
+const total=document.createElement('strong');total.className='ly-line-price';total.textContent=money(p.price*n);row.append(info,controls,total);items.appendChild(row);
+}
+if(focused){const next=Array.from(items.querySelectorAll('[data-ly-qty]')).find(b=>b.dataset.lyQty===focused);if(next&&!next.disabled)next.focus({preventScroll:true});}
+for(const card of cards){const n=cart[card.dataset.productId]||0;const count=card.querySelector('[data-ly-count]');count.textContent=n?n+' en tu pedido':'';count.hidden=!n;}
+el('ly-checkout').hidden=!t.count;
+const summary=el('ly-form-summary');summary.hidden=!t.count;summary.textContent=t.count?'Tu pedido: '+t.count+' unidad(es) · '+money(t.subtotal)+'\n'+shippingText(t.subtotal):'';
+try{localStorage.setItem('limpiaya-pedido-v1',JSON.stringify(cart));}catch(e){}
+}
+for(const card of cards){
+const link=card.querySelector('.ly-card-qty a');link.textContent='Agregar';link.setAttribute('aria-label','Agregar '+catalog.get(card.dataset.productId).name+' al carrito');
+link.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();change(card.dataset.productId,1);});
+}
+el('ly-header-order').href='#pedido';el('ly-promo').hidden=false;el('pedido').hidden=false;document.documentElement.classList.add('ly-cart-enabled');
+render();
+})();
+</script>
 </body>
 </html>
